@@ -94,6 +94,7 @@
 #include <boost/type_traits/is_assignable.hpp>
 #include <boost/type_traits/is_base_and_derived.hpp>
 #include <boost/type_traits/is_base_of.hpp>
+#include <boost/type_traits/is_bounded_array.hpp>
 #include <boost/type_traits/is_class.hpp>
 #include <boost/type_traits/is_complex.hpp>
 #include <boost/type_traits/is_compound.hpp>
@@ -133,6 +134,7 @@
 #include <boost/type_traits/is_stateless.hpp>
 #include <boost/type_traits/is_swappable.hpp>
 #include <boost/type_traits/is_trivially_copyable.hpp>
+#include <boost/type_traits/is_unbounded_array.hpp>
 #include <boost/type_traits/is_union.hpp>
 #include <boost/type_traits/is_unscoped_enum.hpp>
 #include <boost/type_traits/is_unsigned.hpp>

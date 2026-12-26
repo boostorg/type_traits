@@ -92,6 +92,8 @@ typedef boost::remove_pointer<int>::type t73;
 typedef boost::remove_reference<int>::type t74;
 typedef boost::remove_volatile<int>::type t75;
 typedef boost::type_with_alignment<4>::type t76;
+typedef boost::is_bounded_array<int[2]>::type t77;
+typedef boost::is_unbounded_array<int[]>::type t78;
 
 int main()
 {
