@@ -11,7 +11,6 @@
 
 #include <boost/type_traits/declval.hpp>
 #include <boost/type_traits/integral_constant.hpp>
-#include <boost/type_traits/remove_reference.hpp>
 #include <boost/type_traits/is_function.hpp>
 #include <boost/type_traits/detail/yes_no_type.hpp>
 #include <boost/config/workaround.hpp>
@@ -51,7 +50,7 @@ namespace boost {
    } // namespace detail
 
    template <class T> struct is_complete
-      : public integral_constant<bool, ::boost::is_function<typename boost::remove_reference<T>::type>::value || (sizeof(boost::detail::check_is_complete<T>(0)) != sizeof(char))> {};
+      : public integral_constant<bool, ::boost::is_function<T>::value || (sizeof(boost::detail::check_is_complete<T>(0)) != sizeof(char))> {};
 
 #elif !defined(BOOST_NO_SFINAE) && !defined(BOOST_NO_CXX11_FUNCTION_TEMPLATE_DEFAULT_ARGS) && !BOOST_WORKAROUND(BOOST_GCC_VERSION, < 40500)
 
@@ -73,10 +72,8 @@ namespace boost {
 
 
    template <class T>
-   struct is_complete : boost::integral_constant<bool, ::boost::is_function<typename boost::remove_reference<T>::type>::value || ::boost::detail::is_complete_imp<T>::value>
+   struct is_complete : boost::integral_constant<bool, ::boost::is_function<T>::value || ::boost::detail::is_complete_imp<T>::value>
    {};
-   template <class T>
-   struct is_complete<T&> : boost::is_complete<T> {};
 
 #else
 
@@ -91,9 +88,6 @@ namespace boost {
       template <class T>
       struct is_complete_impl<T[]> : public boost::false_type {};
 
-      template <class T>
-      struct is_complete_impl<T&> : public is_complete_impl<T>::type {};
-
    } // namespace detail
 
    template <class T>
@@ -107,6 +101,15 @@ namespace boost {
 
 #undef BOOST_TT_HAS_WORKING_IS_COMPLETE
 
+#endif
+
+   // A reference is complete even when sizeof would inspect an incomplete
+   // referred-to type.
+   template <class T>
+   struct is_complete<T&> : public boost::true_type {};
+#ifndef BOOST_NO_CXX11_RVALUE_REFERENCES
+   template <class T>
+   struct is_complete<T&&> : public boost::true_type {};
 #endif
 
 } // namespace boost
